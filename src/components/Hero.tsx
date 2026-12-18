@@ -11,10 +11,9 @@ export const Hero = () => {
         loop
         muted
         playsInline
-        poster="/images/hero_bg.jpeg"
         className="absolute top-0 w-full h-full object-cover z-0 opacity-80"
       >
-        <source src="https://github.com/Maimai-mai/portfolio/raw/refs/heads/main/Hero%20video.MP4" type="video/mp4" />
+        <source src="/videos/hero.mp4" type="video/mp4" />
       </video>
 
       {/* Overlays */}
@@ -33,7 +32,7 @@ export const Hero = () => {
         <BlurText 
           text="我的全新视觉流" 
           className="text-6xl md:text-7xl lg:text-[5.5rem] font-heading italic text-white leading-[0.8] tracking-[-4px] mb-8"
-          delay={0.2}
+          delay={0}
         />
 
         {/* Subtext */}

@@ -1,6 +1,6 @@
 import { ArrowUpRight, X } from 'lucide-react';
 import { cn } from '@/src/lib/utils';
-import { useState, useEffect } from 'react';
+import { useEffect, useRef, useState } from 'react';
 
 interface FeaturesChessProps {
   category: string;
@@ -9,14 +9,39 @@ interface FeaturesChessProps {
 export const FeaturesChess = ({ category }: FeaturesChessProps) => {
   const [selectedItem, setSelectedItem] = useState<number | null>(null);
   
+  // 案例背景视频延迟加载
+  const sectionRef = useRef<HTMLElement | null>(null);
+  const [shouldLoadBackgroundVideo, setShouldLoadBackgroundVideo] = useState(false);
+
+  useEffect(() => {
+    const section = sectionRef.current;
+    if (!section) return;
+
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        if (entry.isIntersecting) {
+          setShouldLoadBackgroundVideo(true);
+          observer.disconnect();
+        }
+      },
+      {
+        rootMargin: '300px 0px',
+      }
+    );
+
+    observer.observe(section);
+
+    return () => observer.disconnect();
+  }, []);
+
   // 为每个分类定义案例数据
   const categoryItems = {
     "UI设计": [
       {
         title: "数字藏品，线上交易平台。",
         description: "促进NFT数字资产的流通和交易，区别于传统数字资产的不同，也是区块链技术的重要应用之一。",
-        image: "https://raw.githubusercontent.com/Maimai-mai/portfolio/refs/heads/main/case.one%201.png",
-        detailImage: "https://raw.githubusercontent.com/Maimai-mai/portfolio/refs/heads/main/case.one%201-detail.png"
+        image: "https://raw.githubusercontent.com/Maimai-mai/portfolio/refs/heads/main/case.one%201.webp",
+        detailImage: "https://raw.githubusercontent.com/Maimai-mai/portfolio/refs/heads/main/case.one%201-detail.webp"
       },
       {
         title: "房地产商，经营小程序。",
@@ -28,7 +53,7 @@ export const FeaturesChess = ({ category }: FeaturesChessProps) => {
         title: "同济医院，多端设计。",
         description: "医院资料收集库网站是专为医疗机构设计的综合信息管理平台。整合、可靠、易访，提升信息管理能力。",
         image: "https://raw.githubusercontent.com/Maimai-mai/portfolio/refs/heads/main/case.one%203%20.png",
-        detailImage: "https://raw.githubusercontent.com/Maimai-mai/portfolio/refs/heads/main/case.one%202-detail.png"
+        detailImage: "https://raw.githubusercontent.com/Maimai-mai/portfolio/refs/heads/main/case.one%202-detail.webp"
       }
     ],
     "平面设计": [
@@ -68,26 +93,6 @@ export const FeaturesChess = ({ category }: FeaturesChessProps) => {
   // 获取当前分类的案例数据
   const items = categoryItems[category as keyof typeof categoryItems] || categoryItems["UI设计"];
   
-  // 预加载详情页图片
-  useEffect(() => {
-    const preloadImages = async () => {
-      const images = items.map(item => item.detailImage);
-      
-      for (const src of images) {
-        try {
-          const img = new Image();
-          img.src = src;
-          // 可以添加一个小的延迟，避免一次性加载所有图片导致页面卡顿
-          await new Promise(resolve => setTimeout(resolve, 100));
-        } catch (error) {
-          console.error('Error preloading image:', error);
-        }
-      }
-    };
-    
-    // 当分类变化时重新预加载图片
-    preloadImages();
-  }, [category, items]);
   
   const openModal = (index: number) => {
     setSelectedItem(index);
@@ -100,17 +105,25 @@ export const FeaturesChess = ({ category }: FeaturesChessProps) => {
   };
   
   return (
-    <section className="py-24 px-6 md:px-16 lg:px-24 bg-black relative overflow-hidden">
+    <section
+    ref={sectionRef}
+    className="py-24 px-6 md:px-16 lg:px-24 bg-black relative overflow-hidden">
       {/* Background Video */}
-      <video
+      {shouldLoadBackgroundVideo && (
+       <video
         autoPlay
         loop
         muted
         playsInline
+        preload="metadata"
         className="absolute inset-0 w-full h-full object-cover opacity-10 z-0"
-      >
-        <source src="https://raw.githubusercontent.com/Maimai-mai/portfolio/main/feature-video2.mp4" type="video/mp4" />
-      </video>
+       >
+        <source
+          src="https://raw.githubusercontent.com/Maimai-mai/portfolio/main/compressed-feature-video3.mp4"
+          type="video/mp4"
+        />
+       </video>
+      )}
       
       <div className="max-w-7xl mx-auto relative z-10">
         <div className="mb-20">

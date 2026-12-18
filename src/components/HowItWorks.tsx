@@ -1,10 +1,36 @@
 import { ArrowUpRight, X } from 'lucide-react';
 import { HlsVideo } from './HlsVideo';
-import { useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 
 export const HowItWorks = () => {
   const [selectedExperience, setSelectedExperience] = useState<number | null>(null);
   
+
+  // 第二屏视频延迟加载
+  const sectionRef = useRef<HTMLElement | null>(null);
+  const [shouldLoadVideo, setShouldLoadVideo] = useState(false);
+
+  useEffect(() => {
+    const section = sectionRef.current;
+    if (!section) return;
+
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        if (entry.isIntersecting) {
+          setShouldLoadVideo(true);
+          observer.disconnect();
+        }
+      },
+      {
+        rootMargin: '300px 0px',
+      }
+    );
+
+    observer.observe(section);
+
+    return () => observer.disconnect();
+  }, []);
+
   const experiences = [
     {
       id: 1,
@@ -54,16 +80,20 @@ export const HowItWorks = () => {
     document.body.style.overflow = 'auto';
   };
   return (
-    <section className="relative min-h-[700px] w-full py-32 px-6 md:px-16 lg:px-24 bg-black overflow-hidden flex items-center justify-center group">
+    <section
+    ref={sectionRef}
+    className="relative min-h-[700px] w-full py-32 px-6 md:px-16 lg:px-24 bg-black overflow-hidden flex items-center justify-center group">
       {/* Background HLS Video */}
       <div className="absolute inset-0 z-0">
-        <HlsVideo 
+        {shouldLoadVideo && (
+         <HlsVideo
           src="https://stream.mux.com/9JXDljEVWYwWu01PUkAemafDugK89o01BR6zqJ3aS9u00A.m3u8"
           autoPlay
           loop
           muted
           className="w-full h-full object-cover opacity-40"
-        />
+          />
+        )}
         {/* Fades */}
         <div className="absolute top-0 left-0 right-0 h-[200px] bg-gradient-to-b from-black to-transparent" />
         <div className="absolute bottom-0 left-0 right-0 h-[200px] bg-gradient-to-t from-black to-transparent" />
@@ -80,7 +110,7 @@ export const HowItWorks = () => {
           </h2>
           <div className="relative mx-2 overflow-hidden w-0 group-hover:w-40 transition-all duration-500 ease-out flex items-center justify-center">
             <img 
-              src="https://raw.githubusercontent.com/Maimai-mai/portfolio/cba67ab20d8e56a1b6474db00fba829717677b3b/me.JPG" 
+              src="https://raw.githubusercontent.com/Maimai-mai/portfolio/main/me.webp"
               alt="Designer DAI" 
               className="w-40 h-40 object-cover rounded-full border-2 border-white/20 shadow-2xl opacity-0 group-hover:opacity-100 transition-opacity duration-500 group-hover:animate-bounce-twice" 
             />

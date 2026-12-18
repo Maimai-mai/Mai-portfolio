@@ -11,7 +11,7 @@ interface BlurTextProps {
 export const BlurText: React.FC<BlurTextProps> = ({ text, className, delay = 0 }) => {
   const words = text.split(' ');
   const ref = useRef(null);
-  const isInView = useInView(ref, { once: true, margin: "-100px" });
+  const isInView = useInView(ref, { once: true, margin: "100px 0px" });
 
   return (
     <div ref={ref} className={cn("flex flex-wrap justify-center gap-x-[0.2em]", className)}>
@@ -22,7 +22,7 @@ export const BlurText: React.FC<BlurTextProps> = ({ text, className, delay = 0 }
           animate={isInView ? { filter: 'blur(0px)', opacity: 1, y: 0 } : {}}
           transition={{
             duration: 0.35,
-            delay: delay + i * 0.1,
+            delay: delay + i * 0.06,
             ease: [0.21, 0.47, 0.32, 0.98]
           }}
           className="inline-block"
