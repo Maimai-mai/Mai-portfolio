@@ -46,13 +46,13 @@ export const FeaturesChess = ({ category }: FeaturesChessProps) => {
       {
         title: "房地产商，经营小程序。",
         description: "意在为已购房业主提供全方位、个性化的住房体验，提升居住品质，构建和谐社区。",
-        image: "https://raw.githubusercontent.com/Maimai-mai/portfolio/refs/heads/main/case.one%202.png",
-        detailImage: "https://raw.githubusercontent.com/Maimai-mai/portfolio/refs/heads/main/case.one%203-detail.png"
+        image: "https://raw.githubusercontent.com/Maimai-mai/portfolio/refs/heads/main/case.one%202.webp",
+        detailImage: "https://raw.githubusercontent.com/Maimai-mai/portfolio/refs/heads/main/case.one%203-detail.webp"
       },
       {
         title: "同济医院，多端设计。",
         description: "医院资料收集库网站是专为医疗机构设计的综合信息管理平台。整合、可靠、易访，提升信息管理能力。",
-        image: "https://raw.githubusercontent.com/Maimai-mai/portfolio/refs/heads/main/case.one%203%20.png",
+        image: "https://raw.githubusercontent.com/Maimai-mai/portfolio/refs/heads/main/case.one%203%20.webp",
         detailImage: "https://raw.githubusercontent.com/Maimai-mai/portfolio/refs/heads/main/case.one%202-detail.webp"
       }
     ],
@@ -60,15 +60,15 @@ export const FeaturesChess = ({ category }: FeaturesChessProps) => {
       {
         title: "品牌标志设计",
         description: "为客户创建独特的品牌标志，传达品牌价值观和视觉识别系统。",
-        image: "https://raw.githubusercontent.com/Maimai-mai/portfolio/refs/heads/main/case.two%20%E5%B9%B3%E9%9D%A2%E8%AE%BE%E8%AE%A1.png",
-        detailImage: "https://raw.githubusercontent.com/Maimai-mai/portfolio/refs/heads/main/case.two%20%E5%B9%B3%E9%9D%A2%E8%AE%BE%E8%AE%A1%20-detail.png"
+        image: "https://raw.githubusercontent.com/Maimai-mai/portfolio/refs/heads/main/case.two%20%E5%B9%B3%E9%9D%A2%E8%AE%BE%E8%AE%A1.webp",
+        detailImage: "https://raw.githubusercontent.com/Maimai-mai/portfolio/refs/heads/main/case.two%20%E5%B9%B3%E9%9D%A2%E8%AE%BE%E8%AE%A1%20-detail.webp"
       }
     ],
     "AIGC": [
       {
         title: "AI生成艺术",
         description: "使用人工智能技术生成独特的艺术作品，探索艺术与科技的融合。",
-        image: "https://raw.githubusercontent.com/Maimai-mai/portfolio/refs/heads/main/case.three%20AIGC.png",
+        image: "https://raw.githubusercontent.com/Maimai-mai/portfolio/refs/heads/main/case.three%20AIGC.webp",
         detailImage: "https://raw.githubusercontent.com/Maimai-mai/portfolio/refs/heads/main/case.three%20AIGC-detail.png"
       },
     ],
@@ -76,7 +76,7 @@ export const FeaturesChess = ({ category }: FeaturesChessProps) => {
       {
         title: "电商网站设计",
         description: "设计用户友好的电商网站，提升用户体验和转化率。",
-        image: "https://raw.githubusercontent.com/Maimai-mai/portfolio/refs/heads/main/case.four%20%E7%94%B5%E5%95%86.png",
+        image: "https://raw.githubusercontent.com/Maimai-mai/portfolio/refs/heads/main/case.four%20%E7%94%B5%E5%95%86.webp",
         detailImage: "https://raw.githubusercontent.com/Maimai-mai/portfolio/refs/heads/main/case.four%20%E7%94%B5%E5%95%86detail.png"
       },
     ],
@@ -84,7 +84,7 @@ export const FeaturesChess = ({ category }: FeaturesChessProps) => {
       {
         title: "商业插画",
         description: "为商业项目创作专业的插画，增强品牌视觉效果。",
-        image: "https://raw.githubusercontent.com/Maimai-mai/portfolio/refs/heads/main/case.five%20%E6%8F%92%E7%94%BB.png",
+        image: "https://raw.githubusercontent.com/Maimai-mai/portfolio/refs/heads/main/case.five%20%E6%8F%92%E7%94%BB.webp",
         detailImage: "https://raw.githubusercontent.com/Maimai-mai/portfolio/refs/heads/main/case.five%20%E6%8F%92%E7%94%BB-detail.png"
       },
     ]
@@ -108,23 +108,7 @@ export const FeaturesChess = ({ category }: FeaturesChessProps) => {
     <section
     ref={sectionRef}
     className="py-24 px-6 md:px-16 lg:px-24 bg-black relative overflow-hidden">
-      {/* Background Video */}
-      {shouldLoadBackgroundVideo && (
-       <video
-        autoPlay
-        loop
-        muted
-        playsInline
-        preload="metadata"
-        className="absolute inset-0 w-full h-full object-cover opacity-10 z-0"
-       >
-        <source
-          src="https://raw.githubusercontent.com/Maimai-mai/portfolio/main/compressed-feature-video3.mp4"
-          type="video/mp4"
-        />
-       </video>
-      )}
-      
+    
       <div className="max-w-7xl mx-auto relative z-10">
         <div className="mb-20">
           <div className="liquid-glass rounded-full px-3.5 py-1 text-xs font-medium text-white font-body inline-block mb-4">
